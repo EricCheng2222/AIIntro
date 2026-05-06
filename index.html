@@ -18,41 +18,34 @@
   }
 
   header {
-    padding: 16px 24px;
+    padding: 10px 24px;
     border-bottom: 1px solid #ffffff18;
     background: #1a1a2e;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
   }
-  header h1 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #93c5fd;
-    letter-spacing: 0.02em;
-  }
-  header p {
-    font-size: 0.8rem;
-    color: #94a3b8;
-    margin-top: 2px;
-  }
+  header h1 { font-size: 1.05rem; font-weight: 600; color: #93c5fd; }
+  header p  { font-size: 0.75rem; color: #94a3b8; }
 
   main {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 0;
+    grid-template-columns: 3fr 1fr;
     flex: 1;
     min-height: 0;
   }
 
+  /* ── Plot Panel ── */
   #plot-panel {
-    padding: 20px;
+    padding: 16px 20px;
     border-right: 1px solid #ffffff18;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   #main-canvas {
     width: 100%;
-    max-width: 600px;
     border-radius: 8px;
     border: 1px solid #ffffff18;
     display: block;
@@ -61,184 +54,203 @@
   #equation-display {
     font-family: 'Georgia', 'Times New Roman', serif;
     font-style: italic;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: #cbd5e1;
     background: #1a1a2e;
     border: 1px solid #ffffff18;
     border-radius: 6px;
-    padding: 8px 12px;
-    min-height: 32px;
+    padding: 5px 10px;
+    min-height: 26px;
     word-break: break-word;
   }
 
   #overfit-warning {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     color: #f59e0b;
-    background: #1a1a00;
+    background: #1a1200;
     border: 1px solid #f59e0b44;
-    border-radius: 6px;
-    padding: 6px 10px;
+    border-radius: 5px;
+    padding: 4px 8px;
     display: none;
   }
 
-  .loss-chart-label {
-    font-size: 0.75rem;
+  .chart-label {
+    font-size: 0.68rem;
     color: #64748b;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
 
   #loss-canvas {
     width: 100%;
-    max-width: 300px;
     border-radius: 6px;
     border: 1px solid #ffffff18;
     display: block;
   }
 
+  /* ── Control Panel ── */
   #control-panel {
-    padding: 20px 16px;
+    padding: 14px 13px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
     overflow-y: auto;
+    min-width: 230px;
   }
 
   .section-title {
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: #64748b;
-    margin-bottom: 8px;
-    font-weight: 600;
+    font-weight: 700;
+    margin-bottom: 6px;
   }
 
-  /* Controls section */
   .control-row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-bottom: 12px;
+    gap: 3px;
+    margin-bottom: 9px;
   }
-  .control-row label {
-    font-size: 0.8rem;
+  .control-row:last-child { margin-bottom: 0; }
+  .control-row > label {
+    font-size: 0.77rem;
     color: #94a3b8;
     display: flex;
     justify-content: space-between;
+    align-items: center;
   }
-  .control-row label span {
+  .control-row > label .val {
     color: #60a5fa;
     font-weight: 600;
     font-family: monospace;
+    font-size: 0.77rem;
   }
   input[type=range] {
     width: 100%;
     accent-color: #60a5fa;
     cursor: pointer;
+    height: 16px;
   }
+  select {
+    width: 100%;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    outline: none;
+  }
+  select:focus { border-color: #60a5fa; }
 
   .btn-row {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
+    margin-top: 2px;
   }
   button {
-    padding: 7px 14px;
+    padding: 6px 12px;
     border: none;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    transition: opacity 0.12s, transform 0.1s;
   }
-  button:active { transform: scale(0.96); }
-  button:hover { opacity: 0.85; }
-
+  button:active { transform: scale(0.95); }
+  button:hover  { opacity: 0.82; }
   #btn-step  { background: #2563eb; color: #fff; }
   #btn-auto  { background: #16a34a; color: #fff; }
   #btn-auto.paused { background: #b45309; }
   #btn-reset { background: #334155; color: #e2e8f0; }
+
+  /* Axis range inputs */
+  .axis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .axis-item { display: flex; flex-direction: column; gap: 2px; }
+  .axis-item label { font-size: 0.7rem; color: #64748b; }
+  .axis-item input[type=number] {
+    width: 100%;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    font-family: monospace;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .axis-item input[type=number]:focus { border-color: #60a5fa; }
+  .axis-item input[type=number]::-webkit-inner-spin-button,
+  .axis-item input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
 
   /* Loss display */
   #loss-section {
     background: #1a1a2e;
     border: 1px solid #ffffff18;
     border-radius: 8px;
-    padding: 12px 14px;
+    padding: 10px 12px;
   }
   #loss-value {
     display: block;
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     font-family: monospace;
     color: #ef4444;
     transition: color 0.3s;
     line-height: 1.1;
-    margin: 4px 0;
+    margin: 3px 0;
   }
   #step-count {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: #64748b;
     font-family: monospace;
   }
-  #diverge-msg {
-    font-size: 0.75rem;
-    color: #f59e0b;
-    display: none;
-    margin-top: 4px;
-  }
+  #diverge-msg { font-size: 0.7rem; color: #f59e0b; display: none; margin-top: 3px; }
 
   /* Gradient table */
-  #table-section {
-    flex: 1;
-    min-height: 0;
-  }
-  #table-scroll {
-    max-height: 320px;
-    overflow-y: auto;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.78rem;
-  }
+  #table-section { flex: 1; min-height: 0; }
+  #table-scroll  { max-height: 280px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
   thead th {
+    position: sticky; top: 0;
+    background: #0f0f1a;
     text-align: left;
-    padding: 4px 6px;
+    padding: 3px 4px;
     color: #64748b;
     font-weight: 600;
     border-bottom: 1px solid #ffffff18;
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
-  tbody tr:nth-child(even) { background: #1a1a2e88; }
+  tbody tr:nth-child(even) { background: #1a1a2e55; }
   tbody td {
-    padding: 4px 6px;
+    padding: 2px 4px;
     font-family: monospace;
     color: #cbd5e1;
     vertical-align: middle;
+    white-space: nowrap;
   }
-  .grad-bar-cell { width: 60px; }
-  .grad-bar-wrap {
-    background: #334155;
-    border-radius: 2px;
-    height: 8px;
-    position: relative;
-    overflow: hidden;
-  }
-  .grad-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 0.1s, background 0.1s;
-  }
+  .grad-bar-cell { width: 46px; }
+  .grad-bar-wrap { background: #334155; border-radius: 2px; height: 6px; overflow: hidden; }
+  .grad-bar-fill { height: 100%; border-radius: 2px; transition: width 0.08s; }
 
   footer {
-    padding: 12px 24px;
+    padding: 7px 24px;
     border-top: 1px solid #ffffff18;
     background: #1a1a2e;
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     color: #475569;
     font-family: 'Georgia', serif;
     font-style: italic;
@@ -253,31 +265,63 @@
 <body>
 
 <header>
-  <h1>Backpropagation Visualizer — Polynomial Regression</h1>
-  <p>Watch gradient descent fit a polynomial to random data, step by step</p>
+  <h1>Backpropagation Visualizer</h1>
+  <p>Polynomial regression via gradient descent — step by step</p>
 </header>
 
 <main>
   <div id="plot-panel">
-    <canvas id="main-canvas" width="600" height="400"></canvas>
+    <canvas id="main-canvas" width="960" height="580"></canvas>
     <div id="equation-display">ŷ = —</div>
     <div id="overfit-warning">⚠ High degree — watch for overfitting oscillations between data points</div>
-    <div class="loss-chart-label">Loss over time</div>
-    <canvas id="loss-canvas" width="300" height="100"></canvas>
+    <div class="chart-label">Loss over time</div>
+    <canvas id="loss-canvas" width="640" height="88"></canvas>
   </div>
 
   <div id="control-panel">
+
+    <!-- Training -->
     <div>
-      <div class="section-title">Controls</div>
+      <div class="section-title">Training</div>
 
       <div class="control-row">
-        <label>Polynomial Degree (n) <span id="degree-label">3</span></label>
+        <label>Degree (n) <span class="val" id="degree-label">3</span></label>
         <input type="range" id="degree-slider" min="1" max="100" value="3" step="1">
       </div>
 
       <div class="control-row">
-        <label>Learning Rate <span id="lr-label">0.0100</span></label>
+        <label>Learning Rate <span class="val" id="lr-label">0.0100</span></label>
         <input type="range" id="lr-slider" min="0" max="100" value="50" step="1">
+      </div>
+
+      <div class="control-row">
+        <label>Optimizer</label>
+        <select id="opt-select">
+          <option value="sgd">SGD (vanilla)</option>
+          <option value="momentum">SGD + Momentum</option>
+          <option value="rmsprop">RMSProp</option>
+          <option value="adam">Adam</option>
+          <option value="adagrad">AdaGrad</option>
+        </select>
+      </div>
+
+      <div class="control-row" id="row-momentum" style="display:none">
+        <label>Momentum β <span class="val" id="label-momentum">0.900</span></label>
+        <input type="range" id="slider-momentum" min="0" max="0.999" step="0.001" value="0.9">
+      </div>
+
+      <div class="control-row" id="row-rmsprop-rho" style="display:none">
+        <label>RMSProp ρ <span class="val" id="label-rmsprop-rho">0.900</span></label>
+        <input type="range" id="slider-rmsprop-rho" min="0.5" max="0.999" step="0.001" value="0.9">
+      </div>
+
+      <div class="control-row" id="row-adam-b1" style="display:none">
+        <label>Adam β₁ <span class="val" id="label-adam-b1">0.900</span></label>
+        <input type="range" id="slider-adam-b1" min="0.5" max="0.999" step="0.001" value="0.9">
+      </div>
+      <div class="control-row" id="row-adam-b2" style="display:none">
+        <label>Adam β₂ <span class="val" id="label-adam-b2">0.9990</span></label>
+        <input type="range" id="slider-adam-b2" min="0.9" max="0.9999" step="0.0001" value="0.999">
       </div>
 
       <div class="btn-row">
@@ -287,34 +331,44 @@
       </div>
     </div>
 
-    <div id="loss-section">
-      <div class="section-title">Current Loss (MSE)</div>
-      <span id="loss-value">—</span>
-      <span id="step-count">Step: 0</span>
-      <div id="diverge-msg">⚠ Diverging — try lower learning rate</div>
+    <!-- Axes -->
+    <div>
+      <div class="section-title">Axes</div>
+      <div class="axis-grid">
+        <div class="axis-item"><label>X min</label><input type="number" id="xmin-input" value="-3"  step="0.5"></div>
+        <div class="axis-item"><label>X max</label><input type="number" id="xmax-input" value="3"   step="0.5"></div>
+        <div class="axis-item"><label>Y min</label><input type="number" id="ymin-input" value="-4"  step="0.5"></div>
+        <div class="axis-item"><label>Y max</label><input type="number" id="ymax-input" value="4"   step="0.5"></div>
+      </div>
     </div>
 
+    <!-- Loss -->
+    <div id="loss-section">
+      <div class="section-title">Loss (MSE)</div>
+      <span id="loss-value">—</span>
+      <span id="step-count">Step: 0</span>
+      <div id="diverge-msg">⚠ Diverging — try lower LR</div>
+    </div>
+
+    <!-- Gradient table -->
     <div id="table-section">
       <div class="section-title">Coefficients &amp; Gradients</div>
       <div id="table-scroll">
-        <table id="grad-table">
-          <thead>
-            <tr>
-              <th>k</th>
-              <th>aₖ</th>
-              <th>∂L/∂aₖ</th>
-              <th class="grad-bar-cell">|grad|</th>
-            </tr>
-          </thead>
+        <table>
+          <thead id="grad-thead"><tr></tr></thead>
           <tbody id="grad-tbody"></tbody>
         </table>
       </div>
     </div>
+
   </div>
 </main>
 
 <footer>
-  <p>Model: ŷ = Σ aₖxᵏ &nbsp;|&nbsp; Loss = (1/N)Σ(yᵢ − ŷᵢ)² &nbsp;|&nbsp; Gradient: ∂L/∂aₖ = (2/N)Σ(ŷᵢ − yᵢ)xᵢᵏ &nbsp;|&nbsp; Update: aₖ ← aₖ − lr · ∂L/∂aₖ</p>
+  <p id="footer-formula">
+    Model: ŷ = Σ aₖ(x/2.5)ᵏ &nbsp;|&nbsp; Loss = (1/N)Σ(ŷ−y)² &nbsp;|&nbsp;
+    ∂L/∂aₖ = (2/N)Σ(ŷ−y)xₙᵏ &nbsp;|&nbsp; SGD: aₖ ← aₖ − lr·∂L/∂aₖ
+  </p>
 </footer>
 
 <script>
@@ -335,13 +389,18 @@ const state = {
   animFrameId: null,
   prevLoss:    Infinity,
   lrFlashTimer: null,
+  optimizer:   'sgd',
+  optParams:   { momentum: 0.9, rmspropRho: 0.9, adamB1: 0.9, adamB2: 0.999 },
+  optState:    {},
 };
+
+// Mutable world bounds (updated by axis inputs)
+const WORLD = { xMin: -3, xMax: 3, yMin: -4, yMax: 4 };
 
 // ═══════════════════════════════════════════════════════
 // SECTION B — Math
 // ═══════════════════════════════════════════════════════
 
-// Box-Muller Gaussian sample
 function randn() {
   let u = 0, v = 0;
   while (u === 0) u = Math.random();
@@ -351,29 +410,24 @@ function randn() {
 
 function generatePoints(n = 20) {
   const pts = [];
-  // Evenly space x across [-2.5, 2.5] with small jitter — guarantees all x are distinct
+  // Evenly-spaced base x + jitter guarantees all x values are distinct
   for (let i = 0; i < n; i++) {
-    const x_base = -2.5 + (i / (n - 1)) * 5.0;
-    const jitter = (Math.random() - 0.5) * (5.0 / n) * 0.6;
-    const x = x_base + jitter;
-    const y_true = 0.5 * x * x * x - x + 0.3;
-    const y = y_true + randn() * 0.4;
-    pts.push({ x, y });
+    const xBase   = -2.5 + (i / (n - 1)) * 5.0;
+    const jitter  = (Math.random() - 0.5) * (5.0 / n) * 0.6;
+    const x       = xBase + jitter;
+    const yTrue   = 0.5 * x * x * x - x + 0.3;
+    pts.push({ x, y: yTrue + randn() * 0.4 });
   }
   return pts;
 }
 
-// Normalize x to [-1, 1] before computing powers to prevent overflow for high degrees.
-// x lives in [-2.5, 2.5], so dividing by 2.5 keeps x^k bounded for any k.
-// Both evalPoly and computeLossAndGrads must use the same normalized x — they do.
+// Normalize x to [-1,1] so x^k stays bounded for any degree (x lives in [-2.5,2.5])
 const X_NORM = 2.5;
 
 function evalPoly(coeffs, x) {
   const xn = x / X_NORM;
   let y = 0;
-  for (let k = 0; k < coeffs.length; k++) {
-    y += coeffs[k] * Math.pow(xn, k);
-  }
+  for (let k = 0; k < coeffs.length; k++) y += coeffs[k] * Math.pow(xn, k);
   return y;
 }
 
@@ -381,227 +435,260 @@ function computeLossAndGrads(coeffs, points) {
   const N = points.length;
   let loss = 0;
   const grads = new Array(coeffs.length).fill(0);
-
   for (const { x, y } of points) {
-    const xn = x / X_NORM;  // same normalization as evalPoly
-    const yhat = evalPoly(coeffs, x);
-    const residual = yhat - y;
-    loss += residual * residual;
-    for (let k = 0; k < coeffs.length; k++) {
-      grads[k] += residual * Math.pow(xn, k);
-    }
+    const xn  = x / X_NORM;
+    const r   = evalPoly(coeffs, x) - y;
+    loss     += r * r;
+    for (let k = 0; k < coeffs.length; k++) grads[k] += r * Math.pow(xn, k);
   }
-
   loss /= N;
-  const scale = 2 / N;
-  for (let k = 0; k < grads.length; k++) grads[k] *= scale;
-
+  const s = 2 / N;
+  for (let k = 0; k < grads.length; k++) grads[k] *= s;
   return { loss, grads };
 }
 
 function safeCoeff(v) {
   if (!isFinite(v) || isNaN(v)) return 0;
-  return Math.max(-100, Math.min(100, v));
-}
-
-function gradientStep(coeffs, grads, lr) {
-  return coeffs.map((a, k) => safeCoeff(a - lr * grads[k]));
+  return Math.max(-1e6, Math.min(1e6, v));
 }
 
 function randomCoeffs(degree) {
   return Array.from({ length: degree + 1 }, () => (Math.random() - 0.5));
 }
 
-// Normalize loss to [0,1] using initial loss as reference, then lerp red→green
+function resizeArr(arr, newLen) {
+  if (arr.length >= newLen) return arr.slice(0, newLen);
+  return [...arr, ...new Array(newLen - arr.length).fill(0)];
+}
+
+// Returns { newCoeffs, newOptState } for the chosen optimizer
+function applyOptimizer(coeffs, grads, lr, optimizer, optParams, optState) {
+  const n   = coeffs.length;
+  const eps = 1e-8;
+
+  switch (optimizer) {
+    case 'momentum': {
+      const beta = optParams.momentum;
+      const v    = resizeArr(optState.v || [], n);
+      const newV = v.map((vi, k) => beta * vi + (1 - beta) * grads[k]);
+      return {
+        newCoeffs:   coeffs.map((a, k) => safeCoeff(a - lr * newV[k])),
+        newOptState: { v: newV },
+      };
+    }
+
+    case 'rmsprop': {
+      const rho      = optParams.rmspropRho;
+      const cache    = resizeArr(optState.cache || [], n);
+      const newCache = cache.map((c, k) => rho * c + (1 - rho) * grads[k] * grads[k]);
+      return {
+        newCoeffs:   coeffs.map((a, k) => safeCoeff(a - lr * grads[k] / (Math.sqrt(newCache[k]) + eps))),
+        newOptState: { cache: newCache },
+      };
+    }
+
+    case 'adam': {
+      const b1  = optParams.adamB1;
+      const b2  = optParams.adamB2;
+      const t   = (optState.t || 0) + 1;
+      const m   = resizeArr(optState.m || [], n).map((mi, k) => b1 * mi + (1 - b1) * grads[k]);
+      const v   = resizeArr(optState.v || [], n).map((vi, k) => b2 * vi + (1 - b2) * grads[k] * grads[k]);
+      const mHat = m.map(mi => mi / (1 - Math.pow(b1, t)));
+      const vHat = v.map(vi => vi / (1 - Math.pow(b2, t)));
+      return {
+        newCoeffs:   coeffs.map((a, k) => safeCoeff(a - lr * mHat[k] / (Math.sqrt(vHat[k]) + eps))),
+        newOptState: { m, v, t, mHat, vHat },
+      };
+    }
+
+    case 'adagrad': {
+      const cache    = resizeArr(optState.cache || [], n);
+      const newCache = cache.map((c, k) => c + grads[k] * grads[k]);
+      return {
+        newCoeffs:   coeffs.map((a, k) => safeCoeff(a - lr * grads[k] / (Math.sqrt(newCache[k]) + eps))),
+        newOptState: { cache: newCache },
+      };
+    }
+
+    default: // sgd
+      return {
+        newCoeffs:   coeffs.map((a, k) => safeCoeff(a - lr * grads[k])),
+        newOptState: {},
+      };
+  }
+}
+
+// Loss → red-to-green color: t≈0 = high loss (red), t→1 = low loss (green)
 function lossToColor(loss, initialLoss) {
-  const ref = initialLoss > 0 ? initialLoss : 1;
-  const t = 1 / (1 + loss / ref);  // 0 = high loss (red), 1 = low loss (green)
-  const r = Math.round(239 + (34 - 239) * t);
-  const g = Math.round(68  + (197 - 68) * t);
-  const b = Math.round(68  + (94  - 68) * t);
-  return `rgb(${r},${g},${b})`;
+  const t = 1 / (1 + loss / (initialLoss > 0 ? initialLoss : 1));
+  return `rgb(${Math.round(239+(34-239)*t)},${Math.round(68+(197-68)*t)},${Math.round(68+(94-68)*t)})`;
 }
 
 function formatNum(v) {
-  const s = v.toFixed(4);
+  if (!isFinite(v)) return '∞';
+  const s = Math.abs(v) < 0.0001 ? v.toExponential(2) : v.toFixed(4);
   return v >= 0 ? '+' + s : s;
 }
 
+function fmtShort(v) {
+  if (!isFinite(v)) return '∞';
+  return Math.abs(v) < 0.001 ? v.toExponential(2) : v.toFixed(4);
+}
+
 function termStr(k, a) {
-  const absVal = Math.abs(a).toFixed(3);
+  const abs  = Math.abs(a).toFixed(3);
   const sign = k === 0 ? (a < 0 ? '−' : '') : (a < 0 ? ' − ' : ' + ');
-  if (k === 0) return `${sign}${absVal}`;
-  if (k === 1) return `${sign}${absVal}x`;
-  return `${sign}${absVal}x^${k}`;
+  if (k === 0) return `${sign}${abs}`;
+  if (k === 1) return `${sign}${abs}x`;
+  return `${sign}${abs}x^${k}`;
 }
 
 function buildEquationString(coeffs) {
   const n = coeffs.length;
-  // For long polynomials show first 4 terms + ... + last term
-  if (n <= 6) {
-    return 'ŷ = ' + coeffs.map((a, k) => termStr(k, a)).join('');
-  }
+  if (n <= 6) return 'ŷ = ' + coeffs.map((a, k) => termStr(k, a)).join('');
   const head = coeffs.slice(0, 4).map((a, k) => termStr(k, a)).join('');
-  const tail  = termStr(n - 1, coeffs[n - 1]);
-  return `ŷ = ${head} + … ${tail}  (degree ${n - 1})`;
+  return `ŷ = ${head} + … ${termStr(n-1, coeffs[n-1])}  (degree ${n-1})`;
 }
 
 // ═══════════════════════════════════════════════════════
 // SECTION C — Rendering
 // ═══════════════════════════════════════════════════════
 
-const mainCanvas  = document.getElementById('main-canvas');
-const lossCanvas  = document.getElementById('loss-canvas');
-const mainCtx     = mainCanvas.getContext('2d');
-const lossCtx     = lossCanvas.getContext('2d');
+const mainCanvas = document.getElementById('main-canvas');
+const lossCanvas = document.getElementById('loss-canvas');
+const mainCtx    = mainCanvas.getContext('2d');
+const lossCtx    = lossCanvas.getContext('2d');
 
-const WORLD = { xMin: -3, xMax: 3, yMin: -4, yMax: 4 };
-const PAD = 40;
+const PAD = 46;
 
 function worldToCanvas(wx, wy, cw, ch) {
-  const drawW = cw - PAD * 2;
-  const drawH = ch - PAD * 2;
-  const cx = PAD + (wx - WORLD.xMin) / (WORLD.xMax - WORLD.xMin) * drawW;
-  const cy = ch - PAD - (wy - WORLD.yMin) / (WORLD.yMax - WORLD.yMin) * drawH;
-  return [cx, cy];
+  return [
+    PAD + (wx - WORLD.xMin) / (WORLD.xMax - WORLD.xMin) * (cw - PAD * 2),
+    ch - PAD - (wy - WORLD.yMin) / (WORLD.yMax - WORLD.yMin) * (ch - PAD * 2),
+  ];
+}
+
+function niceStep(range) {
+  const raw = range / 8;
+  const e   = Math.floor(Math.log10(raw));
+  const f   = raw / Math.pow(10, e);
+  return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * Math.pow(10, e);
 }
 
 function renderMainCanvas() {
-  const cw = mainCanvas.width;
-  const ch = mainCanvas.height;
+  const cw  = mainCanvas.width;
+  const ch  = mainCanvas.height;
   const ctx = mainCtx;
 
-  // Background
   ctx.fillStyle = '#0d1117';
   ctx.fillRect(0, 0, cw, ch);
 
-  // Grid lines
+  const xStep  = niceStep(WORLD.xMax - WORLD.xMin);
+  const yStep  = niceStep(WORLD.yMax - WORLD.yMin);
+  const xStart = Math.ceil(WORLD.xMin / xStep - 1e-9) * xStep;
+  const yStart = Math.ceil(WORLD.yMin / yStep - 1e-9) * yStep;
+
+  // Grid
   ctx.strokeStyle = '#ffffff0c';
-  ctx.lineWidth = 1;
-  for (let x = Math.ceil(WORLD.xMin); x <= WORLD.xMax; x++) {
-    ctx.beginPath();
+  ctx.lineWidth   = 1;
+  for (let x = xStart; x <= WORLD.xMax + 1e-9; x += xStep) {
     const [cx] = worldToCanvas(x, 0, cw, ch);
-    ctx.moveTo(cx, PAD);
-    ctx.lineTo(cx, ch - PAD);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, PAD); ctx.lineTo(cx, ch - PAD); ctx.stroke();
   }
-  for (let y = Math.ceil(WORLD.yMin); y <= WORLD.yMax; y++) {
-    ctx.beginPath();
+  for (let y = yStart; y <= WORLD.yMax + 1e-9; y += yStep) {
     const [, cy] = worldToCanvas(0, y, cw, ch);
-    ctx.moveTo(PAD, cy);
-    ctx.lineTo(cw - PAD, cy);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PAD, cy); ctx.lineTo(cw - PAD, cy); ctx.stroke();
   }
 
-  // Axes
+  // Axes (only if zero is in range)
   ctx.strokeStyle = '#ffffff33';
-  ctx.lineWidth = 1.5;
-  // x-axis
-  ctx.beginPath();
-  const [, axisY] = worldToCanvas(0, 0, cw, ch);
-  ctx.moveTo(PAD, axisY);
-  ctx.lineTo(cw - PAD, axisY);
-  ctx.stroke();
-  // y-axis
-  ctx.beginPath();
-  const [axisX] = worldToCanvas(0, 0, cw, ch);
-  ctx.moveTo(axisX, PAD);
-  ctx.lineTo(axisX, ch - PAD);
-  ctx.stroke();
+  ctx.lineWidth   = 1.5;
+  if (WORLD.yMin <= 0 && WORLD.yMax >= 0) {
+    const [, ay] = worldToCanvas(0, 0, cw, ch);
+    ctx.beginPath(); ctx.moveTo(PAD, ay); ctx.lineTo(cw - PAD, ay); ctx.stroke();
+  }
+  if (WORLD.xMin <= 0 && WORLD.xMax >= 0) {
+    const [ax] = worldToCanvas(0, 0, cw, ch);
+    ctx.beginPath(); ctx.moveTo(ax, PAD); ctx.lineTo(ax, ch - PAD); ctx.stroke();
+  }
 
-  // Tick labels
+  // Tick labels — clamp to visible edge if axis is off-screen
   ctx.fillStyle = '#475569';
-  ctx.font = '10px monospace';
+  ctx.font      = '11px monospace';
+  const labelY  = worldToCanvas(0, Math.max(WORLD.yMin, Math.min(0, WORLD.yMax)), cw, ch)[1];
+  const labelX  = worldToCanvas(Math.max(WORLD.xMin, Math.min(0, WORLD.xMax)), 0, cw, ch)[0];
   ctx.textAlign = 'center';
-  for (let x = Math.ceil(WORLD.xMin); x <= WORLD.xMax; x++) {
-    if (x === 0) continue;
+  for (let x = xStart; x <= WORLD.xMax + 1e-9; x += xStep) {
     const [cx] = worldToCanvas(x, 0, cw, ch);
-    ctx.fillText(x, cx, axisY + 14);
+    ctx.fillText(+(x.toFixed(8)), cx, Math.min(ch - PAD + 15, labelY + 15));
   }
   ctx.textAlign = 'right';
-  for (let y = Math.ceil(WORLD.yMin); y <= WORLD.yMax; y++) {
-    if (y === 0) continue;
+  for (let y = yStart; y <= WORLD.yMax + 1e-9; y += yStep) {
     const [, cy] = worldToCanvas(0, y, cw, ch);
-    ctx.fillText(y, axisX - 6, cy + 4);
+    ctx.fillText(+(y.toFixed(8)), Math.max(PAD - 4, labelX - 4), cy + 4);
   }
 
   // Polynomial curve
   if (state.coeffs.length > 0) {
-    const color = state.initialLoss != null
-      ? lossToColor(state.loss, state.initialLoss)
-      : '#ef4444';
-
-    ctx.strokeStyle = color;
+    ctx.strokeStyle = state.initialLoss != null
+      ? lossToColor(state.loss, state.initialLoss) : '#ef4444';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     let started = false;
-    const steps = 300;
-    for (let i = 0; i <= steps; i++) {
-      const wx = WORLD.xMin + (i / steps) * (WORLD.xMax - WORLD.xMin);
-      let wy = evalPoly(state.coeffs, wx);
-      wy = Math.max(WORLD.yMin, Math.min(WORLD.yMax, wy)); // clip
+    for (let i = 0; i <= 400; i++) {
+      const wx = WORLD.xMin + (i / 400) * (WORLD.xMax - WORLD.xMin);
+      const wy = Math.max(WORLD.yMin, Math.min(WORLD.yMax, evalPoly(state.coeffs, wx)));
       const [cx, cy] = worldToCanvas(wx, wy, cw, ch);
-      if (!started) { ctx.moveTo(cx, cy); started = true; }
-      else           { ctx.lineTo(cx, cy); }
+      if (!started) { ctx.moveTo(cx, cy); started = true; } else ctx.lineTo(cx, cy);
     }
     ctx.stroke();
   }
 
-  // Scatter dots
+  // Scatter dots (skip dots outside current view)
   for (const { x, y } of state.points) {
+    if (x < WORLD.xMin || x > WORLD.xMax || y < WORLD.yMin || y > WORLD.yMax) continue;
     const [cx, cy] = worldToCanvas(x, y, cw, ch);
-    ctx.beginPath();
-    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#3b82f6';
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff99';
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#3b82f6'; ctx.fill();
+    ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = 1; ctx.stroke();
   }
 
   // Diverge overlay
-  const hasDiverge = state.coeffs.some(a => !isFinite(a) || isNaN(a));
-  if (hasDiverge) {
+  if (state.coeffs.some(a => !isFinite(a) || isNaN(a))) {
     ctx.fillStyle = '#0f0f1acc';
     ctx.fillRect(PAD, PAD, cw - PAD * 2, ch - PAD * 2);
     ctx.fillStyle = '#f59e0b';
-    ctx.font = 'bold 16px sans-serif';
-    ctx.textAlign = 'center';
+    ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('Diverged — lower the learning rate & reset', cw / 2, ch / 2);
   }
 }
 
 function renderLossChart() {
-  const cw = lossCanvas.width;
-  const ch = lossCanvas.height;
-  const ctx = lossCtx;
+  const cw   = lossCanvas.width;
+  const ch   = lossCanvas.height;
+  const ctx  = lossCtx;
   const hist = state.lossHistory;
 
   ctx.fillStyle = '#0d1117';
   ctx.fillRect(0, 0, cw, ch);
-
   if (hist.length < 2) return;
 
-  const maxL = Math.max(...hist);
+  let maxL = 0;
+  for (const v of hist) if (v > maxL) maxL = v;
   if (maxL === 0) return;
 
-  ctx.strokeStyle = '#facc15';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5;
   ctx.beginPath();
   for (let i = 0; i < hist.length; i++) {
     const px = (i / (hist.length - 1)) * cw;
-    const py = ch - (hist[i] / maxL) * ch * 0.9 - ch * 0.05;
-    if (i === 0) ctx.moveTo(px, py);
-    else         ctx.lineTo(px, py);
+    const py = ch - (hist[i] / maxL) * ch * 0.88 - ch * 0.05;
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
   }
   ctx.stroke();
 
-  // Axis labels
-  ctx.fillStyle = '#475569';
-  ctx.font = '9px monospace';
-  ctx.textAlign = 'left';
-  ctx.fillText(maxL.toFixed(2), 2, 10);
-  ctx.fillText('0', 2, ch - 4);
+  ctx.fillStyle = '#475569'; ctx.font = '9px monospace'; ctx.textAlign = 'left';
+  ctx.fillText(maxL.toFixed(3), 3, 10);
+  ctx.fillText('0', 3, ch - 3);
 }
 
 function renderEquation() {
@@ -609,44 +696,63 @@ function renderEquation() {
     state.coeffs.length ? buildEquationString(state.coeffs) : 'ŷ = —';
 }
 
+// Table columns per optimizer
+const TABLE_COLS = {
+  sgd:      ['k','aₖ','∂L/∂aₖ','|grad|'],
+  momentum: ['k','aₖ','∂L/∂aₖ','vₖ','|grad|'],
+  rmsprop:  ['k','aₖ','∂L/∂aₖ','cacheₖ','|grad|'],
+  adam:     ['k','aₖ','∂L/∂aₖ','m̂ₖ','v̂ₖ','|grad|'],
+  adagrad:  ['k','aₖ','∂L/∂aₖ','cacheₖ','|grad|'],
+};
+
+function rebuildTableHeaders() {
+  const thead = document.getElementById('grad-thead');
+  const cols  = TABLE_COLS[state.optimizer] || TABLE_COLS.sgd;
+  const tr    = document.createElement('tr');
+  for (const h of cols) {
+    const th = document.createElement('th');
+    th.textContent = h;
+    if (h === '|grad|') th.className = 'grad-bar-cell';
+    tr.appendChild(th);
+  }
+  thead.innerHTML = '';
+  thead.appendChild(tr);
+}
+
 function renderGradTable() {
-  const tbody = document.getElementById('grad-tbody');
+  const tbody      = document.getElementById('grad-tbody');
   const maxAbsGrad = state.grads.length
-    ? Math.max(1e-9, ...state.grads.map(Math.abs))
-    : 1;
+    ? Math.max(1e-9, ...state.grads.map(Math.abs)) : 1;
+  const os = state.optState;
+  const n  = state.coeffs.length;
 
   tbody.innerHTML = '';
-  for (let k = 0; k < state.coeffs.length; k++) {
-    const g = state.grads[k] ?? 0;
+  for (let k = 0; k < n; k++) {
+    const a      = state.coeffs[k];
+    const g      = state.grads[k] ?? 0;
     const barPct = Math.min(100, Math.abs(g) / maxAbsGrad * 100);
-    const barColor = g < 0 ? '#22c55e' : '#ef4444';
+    const bar    = `<td class="grad-bar-cell"><div class="grad-bar-wrap"><div class="grad-bar-fill" style="width:${barPct.toFixed(1)}%;background:${g < 0 ? '#22c55e' : '#ef4444'}"></div></div></td>`;
+
+    let extra = '';
+    switch (state.optimizer) {
+      case 'momentum': extra = `<td>${fmtShort(os.v?.[k]     ?? 0)}</td>`; break;
+      case 'rmsprop':  extra = `<td>${fmtShort(os.cache?.[k] ?? 0)}</td>`; break;
+      case 'adam':     extra = `<td>${fmtShort(os.mHat?.[k]  ?? 0)}</td><td>${fmtShort(os.vHat?.[k] ?? 0)}</td>`; break;
+      case 'adagrad':  extra = `<td>${fmtShort(os.cache?.[k] ?? 0)}</td>`; break;
+    }
 
     const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${k}</td>
-      <td>${formatNum(state.coeffs[k])}</td>
-      <td>${formatNum(g)}</td>
-      <td class="grad-bar-cell">
-        <div class="grad-bar-wrap">
-          <div class="grad-bar-fill" style="width:${barPct.toFixed(1)}%;background:${barColor}"></div>
-        </div>
-      </td>`;
+    tr.innerHTML = `<td>${k}</td><td>${formatNum(a)}</td><td>${formatNum(g)}</td>${extra}${bar}`;
     tbody.appendChild(tr);
   }
 }
 
 function renderLossValue() {
   const el = document.getElementById('loss-value');
-  if (!isFinite(state.loss)) {
-    el.textContent = '∞';
-    el.style.color = '#ef4444';
-    return;
-  }
+  if (!isFinite(state.loss)) { el.textContent = '∞'; el.style.color = '#ef4444'; return; }
   el.textContent = state.loss.toFixed(4);
-  const color = state.initialLoss != null
-    ? lossToColor(state.loss, state.initialLoss)
-    : '#ef4444';
-  el.style.color = color;
+  el.style.color = state.initialLoss != null
+    ? lossToColor(state.loss, state.initialLoss) : '#ef4444';
 }
 
 function renderAll() {
@@ -655,9 +761,10 @@ function renderAll() {
   renderEquation();
   renderGradTable();
   renderLossValue();
-  document.getElementById('step-count').textContent = `Step: ${state.step}`;
-  document.getElementById('overfit-warning').style.display =
-    state.degree >= 5 ? 'block' : 'none';
+  const tLabel = state.optimizer === 'adam' && state.optState.t
+    ? `  t=${state.optState.t}` : '';
+  document.getElementById('step-count').textContent = `Step: ${state.step}${tLabel}`;
+  document.getElementById('overfit-warning').style.display = state.degree >= 5 ? 'block' : 'none';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -669,16 +776,15 @@ function doReset() {
   state.autoRunning = false;
   updateAutoButton();
 
-  state.points = generatePoints(20);
-  state.coeffs = randomCoeffs(state.degree);
-  state.grads  = new Array(state.degree + 1).fill(0);
+  state.points      = generatePoints(20);
+  state.coeffs      = randomCoeffs(state.degree);
+  state.grads       = new Array(state.degree + 1).fill(0);
   state.lossHistory = [];
-  state.step = 0;
+  state.step        = 0;
+  state.optState    = {};
 
   const { loss } = computeLossAndGrads(state.coeffs, state.points);
-  state.loss = loss;
-  state.initialLoss = loss;
-  state.prevLoss = loss;
+  state.loss = loss; state.initialLoss = loss; state.prevLoss = loss;
 
   document.getElementById('diverge-msg').style.display = 'none';
   renderAll();
@@ -687,7 +793,11 @@ function doReset() {
 function doStep() {
   const { loss, grads } = computeLossAndGrads(state.coeffs, state.points);
   state.prevLoss = state.loss;
-  state.coeffs   = gradientStep(state.coeffs, grads, state.lr);
+
+  const { newCoeffs, newOptState } = applyOptimizer(
+    state.coeffs, grads, state.lr, state.optimizer, state.optParams, state.optState);
+  state.coeffs   = newCoeffs;
+  state.optState = newOptState;
   state.grads    = grads;
   state.loss     = loss;
   state.step++;
@@ -695,7 +805,6 @@ function doStep() {
   if (state.lossHistory.length >= 500) state.lossHistory.shift();
   state.lossHistory.push(loss);
 
-  // Flash amber if loss increased (diverging)
   if (loss > state.prevLoss * 1.05 && state.step > 1) {
     const el = document.getElementById('loss-value');
     el.style.color = '#f59e0b';
@@ -706,12 +815,7 @@ function doStep() {
     document.getElementById('diverge-msg').style.display = 'none';
   }
 
-  // Stop auto if diverged (NaN/Inf in coeffs)
-  const hasDiverge = state.coeffs.some(a => !isFinite(a) || isNaN(a));
-  if (hasDiverge && state.autoRunning) {
-    toggleAuto();
-  }
-
+  if (state.coeffs.some(a => !isFinite(a) || isNaN(a)) && state.autoRunning) toggleAuto();
   renderAll();
 }
 
@@ -726,50 +830,81 @@ function toggleAuto() {
   if (state.autoRunning) {
     state.animFrameId = requestAnimationFrame(doAuto);
   } else if (state.animFrameId) {
-    cancelAnimationFrame(state.animFrameId);
-    state.animFrameId = null;
+    cancelAnimationFrame(state.animFrameId); state.animFrameId = null;
   }
   updateAutoButton();
 }
 
 function updateAutoButton() {
   const btn = document.getElementById('btn-auto');
-  if (state.autoRunning) {
-    btn.textContent = 'Pause';
-    btn.classList.add('paused');
-  } else {
-    btn.textContent = 'Auto';
-    btn.classList.remove('paused');
-  }
+  btn.textContent = state.autoRunning ? 'Pause' : 'Auto';
+  btn.classList.toggle('paused', state.autoRunning);
 }
 
 function onDegreeChange(newDegree) {
-  const old = state.degree;
+  const old    = state.degree;
   state.degree = newDegree;
   document.getElementById('degree-label').textContent = newDegree;
 
   if (newDegree > old) {
-    // Pad with small random coefficients for new terms
-    for (let k = old + 1; k <= newDegree; k++) {
+    for (let k = old + 1; k <= newDegree; k++)
       state.coeffs.push((Math.random() - 0.5) * 0.2);
-    }
   } else {
-    // Truncate
     state.coeffs = state.coeffs.slice(0, newDegree + 1);
   }
   state.grads = new Array(newDegree + 1).fill(0);
 
+  // Resize optimizer state arrays to new length
+  const n = newDegree + 1;
+  const os = state.optState;
+  if (os.v)     os.v     = resizeArr(os.v,     n);
+  if (os.m)     os.m     = resizeArr(os.m,     n);
+  if (os.cache) os.cache = resizeArr(os.cache, n);
+  if (os.mHat)  os.mHat  = resizeArr(os.mHat,  n);
+  if (os.vHat)  os.vHat  = resizeArr(os.vHat,  n);
+
   const { loss } = computeLossAndGrads(state.coeffs, state.points);
   state.loss = loss;
-
   renderAll();
 }
 
 function onLrChange(rawValue) {
-  // Log scale: raw 0–100 → lr 0.0001–1.0
   const lr = 0.0001 * Math.pow(10000, rawValue / 100);
   state.lr = lr;
   document.getElementById('lr-label').textContent = lr.toFixed(4);
+}
+
+const OPT_PARAM_ROWS = {
+  sgd:      [],
+  momentum: ['row-momentum'],
+  rmsprop:  ['row-rmsprop-rho'],
+  adam:     ['row-adam-b1', 'row-adam-b2'],
+  adagrad:  [],
+};
+
+function onOptimizerChange(opt) {
+  state.optimizer = opt;
+  state.optState  = {};  // accumulated state (moments, velocities) from old optimizer is meaningless
+
+  for (const id of ['row-momentum','row-rmsprop-rho','row-adam-b1','row-adam-b2'])
+    document.getElementById(id).style.display = 'none';
+  for (const id of (OPT_PARAM_ROWS[opt] || []))
+    document.getElementById(id).style.display = '';
+
+  rebuildTableHeaders();
+  renderAll();
+}
+
+function onAxisChange() {
+  const xMin = parseFloat(document.getElementById('xmin-input').value);
+  const xMax = parseFloat(document.getElementById('xmax-input').value);
+  const yMin = parseFloat(document.getElementById('ymin-input').value);
+  const yMax = parseFloat(document.getElementById('ymax-input').value);
+  if (!isFinite(xMin) || !isFinite(xMax) || xMin >= xMax) return;
+  if (!isFinite(yMin) || !isFinite(yMax) || yMin >= yMax) return;
+  WORLD.xMin = xMin; WORLD.xMax = xMax;
+  WORLD.yMin = yMin; WORLD.yMax = yMax;
+  renderMainCanvas();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -777,19 +912,36 @@ function onLrChange(rawValue) {
 // ═══════════════════════════════════════════════════════
 
 document.addEventListener('DOMContentLoaded', () => {
-  const degreeSlider = document.getElementById('degree-slider');
-  const lrSlider     = document.getElementById('lr-slider');
+  document.getElementById('degree-slider').addEventListener('input',  e => onDegreeChange(+e.target.value));
+  document.getElementById('lr-slider').addEventListener('input',      e => onLrChange(+e.target.value));
+  document.getElementById('opt-select').addEventListener('change',    e => onOptimizerChange(e.target.value));
 
-  degreeSlider.addEventListener('input', e => onDegreeChange(+e.target.value));
-  lrSlider.addEventListener('input', e => onLrChange(+e.target.value));
+  document.getElementById('slider-momentum').addEventListener('input', e => {
+    state.optParams.momentum = +e.target.value;
+    document.getElementById('label-momentum').textContent = (+e.target.value).toFixed(3);
+  });
+  document.getElementById('slider-rmsprop-rho').addEventListener('input', e => {
+    state.optParams.rmspropRho = +e.target.value;
+    document.getElementById('label-rmsprop-rho').textContent = (+e.target.value).toFixed(3);
+  });
+  document.getElementById('slider-adam-b1').addEventListener('input', e => {
+    state.optParams.adamB1 = +e.target.value;
+    document.getElementById('label-adam-b1').textContent = (+e.target.value).toFixed(3);
+  });
+  document.getElementById('slider-adam-b2').addEventListener('input', e => {
+    state.optParams.adamB2 = +e.target.value;
+    document.getElementById('label-adam-b2').textContent = (+e.target.value).toFixed(4);
+  });
 
-  document.getElementById('btn-step').addEventListener('click', doStep);
-  document.getElementById('btn-auto').addEventListener('click', toggleAuto);
+  for (const id of ['xmin-input','xmax-input','ymin-input','ymax-input'])
+    document.getElementById(id).addEventListener('change', onAxisChange);
+
+  document.getElementById('btn-step').addEventListener('click',  doStep);
+  document.getElementById('btn-auto').addEventListener('click',  toggleAuto);
   document.getElementById('btn-reset').addEventListener('click', doReset);
 
-  // Set initial LR display from slider default (50 → 0.01)
-  onLrChange(+lrSlider.value);
-
+  onLrChange(50);
+  rebuildTableHeaders();
   doReset();
 });
 </script>
