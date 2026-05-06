@@ -409,20 +409,27 @@ function randn() {
 }
 
 function generatePoints(n = 20) {
-  const pts = [];
-  // Evenly-spaced base x + jitter guarantees all x values are distinct
+  const xRange = WORLD.xMax - WORLD.xMin;
+  const yMid   = (WORLD.yMax + WORLD.yMin) / 2;
+  const yScale = (WORLD.yMax - WORLD.yMin) * 0.35;  // true curve fills ~70% of y range
+  const noise  = (WORLD.yMax - WORLD.yMin) * 0.06;
+  const pts    = [];
+  // Evenly-spaced base x within visible range + jitter guarantees distinct x values
   for (let i = 0; i < n; i++) {
-    const xBase   = -2.5 + (i / (n - 1)) * 5.0;
-    const jitter  = (Math.random() - 0.5) * (5.0 / n) * 0.6;
-    const x       = xBase + jitter;
-    const yTrue   = 0.5 * x * x * x - x + 0.3;
-    pts.push({ x, y: yTrue + randn() * 0.4 });
+    const xBase  = WORLD.xMin + (i / (n - 1)) * xRange;
+    const jitter = (Math.random() - 0.5) * (xRange / n) * 0.6;
+    const x      = xBase + jitter;
+    const xn     = x / X_NORM;  // normalized; X_NORM set to max(|xMin|,|xMax|) at reset
+    // Cubic true function in normalized space, scaled to the visible y range
+    const yTrue  = yMid + (0.5 * xn*xn*xn - xn + 0.1) * yScale;
+    pts.push({ x, y: yTrue + randn() * noise });
   }
   return pts;
 }
 
-// Normalize x to [-1,1] so x^k stays bounded for any degree (x lives in [-2.5,2.5])
-const X_NORM = 2.5;
+// Normalize x to [-1,1] so x^k stays bounded for any degree.
+// Updated at reset/axis-change to match the actual x range of the data.
+let X_NORM = 2.5;
 
 function evalPoly(coeffs, x) {
   const xn = x / X_NORM;
@@ -776,6 +783,9 @@ function doReset() {
   state.autoRunning = false;
   updateAutoButton();
 
+  // Keep X_NORM in sync with the x range so normalization stays in [-1, 1]
+  X_NORM = Math.max(Math.abs(WORLD.xMin), Math.abs(WORLD.xMax)) || 1;
+
   state.points      = generatePoints(20);
   state.coeffs      = randomCoeffs(state.degree);
   state.grads       = new Array(state.degree + 1).fill(0);
@@ -902,9 +912,20 @@ function onAxisChange() {
   const yMax = parseFloat(document.getElementById('ymax-input').value);
   if (!isFinite(xMin) || !isFinite(xMax) || xMin >= xMax) return;
   if (!isFinite(yMin) || !isFinite(yMax) || yMin >= yMax) return;
+
   WORLD.xMin = xMin; WORLD.xMax = xMax;
   WORLD.yMin = yMin; WORLD.yMax = yMax;
-  renderMainCanvas();
+
+  // Regenerate dots in the new range; update X_NORM so polynomial evaluation stays stable
+  X_NORM = Math.max(Math.abs(xMin), Math.abs(xMax)) || 1;
+  state.points = generatePoints(20);
+
+  // Recompute loss with the new data (coefficients are kept, training continues)
+  const { loss } = computeLossAndGrads(state.coeffs, state.points);
+  state.loss = loss;
+  state.initialLoss = loss;
+
+  renderAll();
 }
 
 // ═══════════════════════════════════════════════════════
