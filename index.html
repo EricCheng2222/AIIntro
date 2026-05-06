@@ -285,6 +285,11 @@
       <div class="section-title">Training</div>
 
       <div class="control-row">
+        <label>Points <span class="val" id="npts-label">20</span></label>
+        <input type="range" id="npts-slider" min="2" max="200" value="20" step="1">
+      </div>
+
+      <div class="control-row">
         <label>Degree (n) <span class="val" id="degree-label">3</span></label>
         <input type="range" id="degree-slider" min="1" max="100" value="3" step="1">
       </div>
@@ -786,7 +791,7 @@ function doReset() {
   // Keep X_NORM in sync with the x range so normalization stays in [-1, 1]
   X_NORM = Math.max(Math.abs(WORLD.xMin), Math.abs(WORLD.xMax)) || 1;
 
-  state.points      = generatePoints(20);
+  state.points      = generatePoints(+document.getElementById('npts-slider').value);
   state.coeffs      = randomCoeffs(state.degree);
   state.grads       = new Array(state.degree + 1).fill(0);
   state.lossHistory = [];
@@ -918,7 +923,7 @@ function onAxisChange() {
 
   // Regenerate dots in the new range; update X_NORM so polynomial evaluation stays stable
   X_NORM = Math.max(Math.abs(xMin), Math.abs(xMax)) || 1;
-  state.points = generatePoints(20);
+  state.points = generatePoints(+document.getElementById('npts-slider').value);
 
   // Recompute loss with the new data (coefficients are kept, training continues)
   const { loss } = computeLossAndGrads(state.coeffs, state.points);
@@ -933,6 +938,9 @@ function onAxisChange() {
 // ═══════════════════════════════════════════════════════
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('npts-slider').addEventListener('input', e => {
+    document.getElementById('npts-label').textContent = e.target.value;
+  });
   document.getElementById('degree-slider').addEventListener('input',  e => onDegreeChange(+e.target.value));
   document.getElementById('lr-slider').addEventListener('input',      e => onLrChange(+e.target.value));
   document.getElementById('opt-select').addEventListener('change',    e => onOptimizerChange(e.target.value));
